@@ -1,0 +1,4 @@
+# Always check out with LF, also on Windows. The setup script, .env.example and
+# the mosquitto config run or are read inside Linux; CRLF breaks them (and
+# leaves the dashboard without a password).
+* text=auto eol=lf
