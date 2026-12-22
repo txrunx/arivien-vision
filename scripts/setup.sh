@@ -21,7 +21,10 @@ if grep -q '^DASHBOARD_PASSWORD=$' .env; then
 fi
 
 set -a; . ./.env; set +a
+# The broker runs as the user "mosquitto", so that user must own the file;
+# owned by root it cannot be read and the broker restarts forever.
 docker run --rm -v "$PWD/config/mosquitto:/mosquitto/config" eclipse-mosquitto:2 \
   sh -c "touch /mosquitto/config/passwd && chmod 0700 /mosquitto/config/passwd && \
-         mosquitto_passwd -b /mosquitto/config/passwd '$MQTT_USER' '$MQTT_PASSWORD'"
+         mosquitto_passwd -b /mosquitto/config/passwd '$MQTT_USER' '$MQTT_PASSWORD' && \
+         chown mosquitto:mosquitto /mosquitto/config/passwd"
 echo "MQTT user '$MQTT_USER' written to config/mosquitto/passwd."
