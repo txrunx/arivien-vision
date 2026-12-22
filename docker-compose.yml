@@ -43,7 +43,7 @@ services:
     environment:
       TZ: ${TZ:-Asia/Kolkata}
     volumes:
-      - ./config/arivien.yml:/config/arivien.yml:ro
+      - ${ARIVIEN_CONFIG:-./config/arivien.yml}:/config/arivien.yml:ro
       - arivien-data:/data
     ports:
       - "8080:8080"            # Arivien dashboard
@@ -56,6 +56,7 @@ services:
     depends_on: [mosquitto, arivien]
     env_file: .env
     command: ["arivien-simulate", "--host", "mosquitto", "--loop"]
+    healthcheck: { disable: true }   # the image checks the dashboard, which only the engine has
 
 volumes:
   mosquitto-data:

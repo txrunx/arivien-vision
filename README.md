@@ -96,6 +96,10 @@ Also:
 docker compose --profile demo up -d --build mosquitto arivien simulator
 ```
 
+To see all three alerts at any time of day, set `ARIVIEN_CONFIG=./config/demo.yml`
+in `.env` before starting. The default config only checks the stockroom after
+hours, and its 2-minute empty-station timer is longer than the simulated absence.
+
 Open http://localhost:8080. The simulator replays a scripted shift: an
 occluded tray (ignored), a wrong bottle, a stockroom entry, and an operator
 walking away. You can watch the tower light and alerts react.
